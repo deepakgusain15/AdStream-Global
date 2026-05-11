@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdStream Pro | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --dragon-orange: #FF4D00;
+            --dragon-red: #E50914;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 77, 0, 0.3);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,77,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .login-card:hover {
+            border-color: var(--dragon-orange);
+            transform: translateY(-5px);
+        }
+
+        .logo-section {
+            margin-bottom: 35px;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dragon-orange);
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(255, 77, 0, 0.6);
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid var(--dragon-red);
+            color: #ff6666;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: #bbb;
+            font-size: 12px;
+            margin-bottom: 8px;
+            margin-left: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            color: #555;
+            transition: 0.3s;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--dragon-orange);
+            background: rgba(255, 77, 0, 0.05);
+            box-shadow: 0 0 15px rgba(255, 77, 0, 0.2);
+        }
+
+        input:focus + i {
+            color: var(--dragon-orange);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            color: #555;
+            z-index: 20;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--dragon-red), var(--dragon-orange));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 77, 0, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .footer-links {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-links a {
+            color: var(--dragon-orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-text">ADSTREAM</div>
+                <div class="subtitle">DRAGON PROTOCOL v4.0</div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label>Access Identifier</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-shield"></i>
+                        <input type="text" name="contact" placeholder="Email or Phone Number" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Encryption Key</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" id="passwordField" placeholder="Enter Password" required>
+                        <i class="fas fa-eye toggle-password" id="toggleIcon" onclick="togglePass()"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    INITIALIZE LOGIN <i class="fas fa-chevron-right" style="margin-left: 10px;"></i>
+                </button>
+            </form>
+
+            <div class="footer-links">
+                Not a member of the flock? <a href="/register">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": "#FF4D00" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#FF4D00", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 2 }
+            }
+        });
+
+        function togglePass() {
+            const pwd = document.getElementById("passwordField");
+            const icon = document.getElementById("toggleIcon");
+            if (pwd.type === "password") {
+                pwd.type = "text";
+                icon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                pwd.type = "password";
+                icon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+    </script>
+</body>
+</html>

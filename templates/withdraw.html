@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Withdraw | AdStream Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #050505; color: white; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .kyc-card { background: rgba(15,15,15,0.95); border: 2px solid #FF4D00; border-radius: 2.5rem; width: 480px; padding: 45px; }
+        input { width: 100%; background: #000 !important; border: 1px solid #333 !important; color: #fff !important; padding: 14px; border-radius: 12px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="kyc-card shadow-[0_0_60px_rgba(255,77,0,0.3)]">
+        <h2 style="font-family:'Orbitron'" class="text-2xl font-black text-[#FF4D00] mb-8 tracking-widest uppercase italic">BANK_WITHDRAWAL</h2>
+        <form class="space-y-6">
+            <div>
+                <label class="text-[10px] text-zinc-500 uppercase font-black tracking-widest ml-1">Account Holder Name</label>
+                <input type="text" placeholder="Full Name as per PAN">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="text-[10px] text-zinc-500 uppercase font-black tracking-widest ml-1">Account Number</label>
+                    <input type="text" placeholder="XXXX XXXX XXXX">
+                </div>
+                <div>
+                    <label class="text-[10px] text-zinc-500 uppercase font-black tracking-widest ml-1">IFSC Code</label>
+                    <input type="text" placeholder="SBIN000XXXX">
+                </div>
+            </div>
+            <div>
+                <label class="text-[10px] text-zinc-500 uppercase font-black tracking-widest ml-1">PAN Card (KYC Verified)</label>
+                <input type="text" placeholder="ABCDE1234F">
+            </div>
+            <button type="button" onclick="alert('KYC Verified! Funds will be credited to your linked bank account within 24 hours.')" class="w-full py-5 bg-orange-600 text-white rounded-2xl font-black text-xs tracking-widest uppercase hover:bg-white hover:text-black transition duration-300">Transfer Funds</button>
+            <a href="/dashboard" class="block text-center text-zinc-600 text-[10px] font-bold uppercase mt-6 hover:text-white underline tracking-widest transition">Cancel & Return</a>
+        </form>
+    </div>
+</body>
+</html>
